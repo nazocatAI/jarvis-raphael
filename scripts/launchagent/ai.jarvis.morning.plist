@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>ai.jarvis.morning</string>
+
+  <!-- Runs `persona today --narrate` every weekday at 07:00.
+       JARVIS reads the morning briefing while master is grabbing coffee.
+       Requires AivisSpeech or VOICEVOX running (otherwise falls back to
+       macOS say). -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/sou/JARVIS_WORKSPACE/bin/persona</string>
+    <string>today</string>
+    <string>--narrate</string>
+    <string>--persona</string>
+    <string>jarvis</string>
+  </array>
+
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict>
+      <key>Weekday</key>
+      <integer>1</integer>
+      <key>Hour</key>
+      <integer>7</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+    <dict>
+      <key>Weekday</key>
+      <integer>2</integer>
+      <key>Hour</key>
+      <integer>7</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+    <dict>
+      <key>Weekday</key>
+      <integer>3</integer>
+      <key>Hour</key>
+      <integer>7</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+    <dict>
+      <key>Weekday</key>
+      <integer>4</integer>
+      <key>Hour</key>
+      <integer>7</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+    <dict>
+      <key>Weekday</key>
+      <integer>5</integer>
+      <key>Hour</key>
+      <integer>7</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+  </array>
+
+  <key>StandardOutPath</key>
+  <string>/Users/sou/JARVIS_WORKSPACE/.jarvis/morning.stdout.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/sou/JARVIS_WORKSPACE/.jarvis/morning.stderr.log</string>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/sou/JARVIS_WORKSPACE</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+</dict>
+</plist>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>ai.jarvis.poll</string>
+
+  <!-- Unified poller (iMessage + Obsidian). Stops on .jarvis/STOP.
+       NOTE: requires Full Disk Access for the user's Terminal/loader to read
+             chat.db. Without it the iMessage thread will keep emitting an
+             access error but the Obsidian thread will still work. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/sou/JARVIS_WORKSPACE/bin/persona</string>
+    <string>poll-all</string>
+    <string>--imessage-interval</string>
+    <string>30</string>
+    <string>--obsidian-interval</string>
+    <string>300</string>
+  </array>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+    <key>PathState</key>
+    <dict>
+      <key>/Users/sou/JARVIS_WORKSPACE/.jarvis/STOP</key>
+      <false/>
+    </dict>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/Users/sou/JARVIS_WORKSPACE/.jarvis/poll.stdout.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/sou/JARVIS_WORKSPACE/.jarvis/poll.stderr.log</string>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/sou/JARVIS_WORKSPACE</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+
+  <key>ThrottleInterval</key>
+  <integer>300</integer>
+</dict>
+</plist>

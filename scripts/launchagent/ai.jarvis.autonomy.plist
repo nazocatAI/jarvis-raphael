@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>ai.jarvis.autonomy</string>
+
+  <!-- Runs autonomy daemon: alternates Raphael / JARVIS every 15 min.
+       Hard-capped at 4 thoughts/hour. Stops if .jarvis/STOP exists. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/sou/JARVIS_WORKSPACE/bin/persona</string>
+    <string>autonomy</string>
+    <string>--interval</string>
+    <string>900</string>
+    <string>--persona</string>
+    <string>alternate</string>
+    <string>--rate-per-hour</string>
+    <string>4</string>
+  </array>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+    <key>PathState</key>
+    <dict>
+      <!-- Halt if the kill-switch file is present -->
+      <key>/Users/sou/JARVIS_WORKSPACE/.jarvis/STOP</key>
+      <false/>
+    </dict>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/Users/sou/JARVIS_WORKSPACE/.jarvis/autonomy.stdout.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/sou/JARVIS_WORKSPACE/.jarvis/autonomy.stderr.log</string>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/sou/JARVIS_WORKSPACE</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+
+  <key>ThrottleInterval</key>
+  <integer>300</integer>
+</dict>
+</plist>

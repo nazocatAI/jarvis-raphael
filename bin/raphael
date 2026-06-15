@@ -1,0 +1,9 @@
+#!/bin/bash
+# raphael — invoke 智慧之王《ラファエル》 from anywhere
+# Usage:
+#   raphael                          # interactive REPL
+#   raphael "今日の進捗教えて"        # one-shot
+#   raphael --fast "おはよう"         # Haiku for speed
+#   raphael --ultimate "深く分析して"  # Opus 4.7
+#   raphael --new                    # reset session
+exec python3 "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")/../scripts/agent.py" raphael "$@"

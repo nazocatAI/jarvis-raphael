@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智慧之王《ラファエル》— Ultimate Skill Acquired</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700;800&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink: #d8d1bf;            /* parchment off-white */
+  --ink-dim: #8d8676;
+  --ink-faint: #56524a;
+  --bg: #0b0c10;             /* near-black ink */
+  --bg-card: #14151a;
+  --bg-deeper: #07080b;
+  --accent: #c79a4a;         /* aged gold — one accent only */
+  --accent-soft: #8a6c34;
+  --line: rgba(199,154,74,.22);
+  --jp: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  --mono: "JetBrains Mono", "SF Mono", monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--jp);
+  font-feature-settings:"palt";line-height:1.65;letter-spacing:.02em}
+body{min-height:100vh;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--bg)}
+ruby rt{font-size:.5em;letter-spacing:.3em;color:var(--accent);font-family:var(--mono);font-weight:400;text-transform:uppercase}
+
+/* ── Container ──────────────────────────────────────── */
+.page{max-width:1100px;margin:0 auto;padding:80px 48px 120px}
+@media(max-width:720px){.page{padding:48px 24px 80px}}
+
+/* ── Acquired banner ────────────────────────────────── */
+.banner{font-family:var(--mono);font-size:11px;letter-spacing:.6em;
+  color:var(--accent);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:14px 0;text-align:center;margin-bottom:72px}
+.banner .pulse{display:inline-block;width:6px;height:6px;background:var(--accent);
+  border-radius:50%;margin-right:14px;vertical-align:middle;
+  animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* ── Hero ───────────────────────────────────────────── */
+.hero{margin-bottom:140px}
+.hero .tag{font-family:var(--mono);font-size:11px;letter-spacing:.4em;color:var(--ink-dim);margin-bottom:24px}
+.hero h1{font-size:clamp(56px,9vw,128px);font-weight:800;line-height:1;letter-spacing:.02em;color:var(--ink)}
+.hero h1 ruby{display:inline}
+.hero h1 rt{font-size:.18em;letter-spacing:.45em}
+.hero .sub{margin-top:42px;font-size:18px;color:var(--ink-dim);max-width:620px}
+.hero .sub em{font-style:normal;color:var(--accent)}
+
+/* Specsheet panel ─────────────────────────────────── */
+.spec{display:grid;grid-template-columns:160px 1fr;gap:14px 32px;margin-top:56px;
+  border-top:1px solid var(--line);padding-top:32px}
+.spec dt{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--ink-faint);
+  text-transform:uppercase;padding-top:2px}
+.spec dd{font-size:15px;color:var(--ink)}
+.spec dd .num{font-family:var(--mono);color:var(--accent)}
+
+/* ── Section heading ───────────────────────────────── */
+section{margin-bottom:120px}
+.sec-head{display:flex;align-items:baseline;gap:24px;margin-bottom:48px;
+  padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sec-head .num{font-family:var(--mono);color:var(--accent);font-size:14px;letter-spacing:.3em}
+.sec-head h2{font-size:32px;font-weight:700;letter-spacing:.04em}
+.sec-head .alt{margin-left:auto;font-family:var(--mono);font-size:11px;
+  letter-spacing:.3em;color:var(--ink-faint);text-transform:uppercase}
+
+/* ── Skills grid ───────────────────────────────────── */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+@media(max-width:760px){.skills{grid-template-columns:1fr}}
+.skill{background:var(--bg-card);border:1px solid var(--line);padding:28px 32px;
+  position:relative;transition:border-color .35s,transform .35s}
+.skill:hover{border-color:var(--accent);transform:translateY(-2px)}
+.skill .seal{position:absolute;top:18px;right:22px;font-family:var(--mono);
+  font-size:10px;letter-spacing:.3em;color:var(--accent-soft)}
+.skill h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.skill h3 ruby rt{font-size:.4em}
+.skill .role{font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+  color:var(--ink-faint);margin-bottom:18px;text-transform:uppercase}
+.skill .desc{font-size:14px;color:var(--ink-dim);line-height:1.7}
+.skill .mech{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);
+  font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.05em}
+.skill .mech b{color:var(--accent);font-weight:400}
+
+/* ── Voice tile ────────────────────────────────────── */
+.voice{display:grid;grid-template-columns:1fr 320px;gap:48px;
+  background:var(--bg-deeper);border:1px solid var(--line);padding:48px}
+@media(max-width:760px){.voice{grid-template-columns:1fr;padding:32px}}
+.voice h3{font-size:24px;margin-bottom:18px}
+.voice .ref{font-size:14px;color:var(--ink-dim);line-height:1.8}
+.voice .ref em{color:var(--accent);font-style:normal}
+.voice-meta{font-family:var(--mono);font-size:12px;line-height:2.1;
+  border-left:1px solid var(--line);padding-left:24px;color:var(--ink-faint)}
+.voice-meta b{color:var(--ink);font-weight:400}
+
+/* ── Codebox ───────────────────────────────────────── */
+.code{background:var(--bg-deeper);border:1px solid var(--line);padding:24px 28px;
+  font-family:var(--mono);font-size:13px;line-height:1.9;color:var(--ink);
+  overflow-x:auto;white-space:pre}
+.code .c{color:var(--ink-faint)}
+.code .k{color:var(--accent)}
+.code .s{color:#a8b58a}
+
+/* ── Demo dialog box ───────────────────────────────── */
+.dialog{background:var(--bg-card);border:1px solid var(--line);padding:36px 40px;
+  margin-top:32px;position:relative}
+.dialog::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--accent)}
+.dialog .from{font-family:var(--mono);font-size:11px;letter-spacing:.3em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+.dialog p{margin-bottom:8px;font-size:15px;color:var(--ink)}
+.dialog .tag{color:var(--accent);font-weight:700}
+.dialog .meta{font-family:var(--mono);font-size:12px;color:var(--ink-faint)}
+
+/* ── Footer ────────────────────────────────────────── */
+footer{border-top:1px solid var(--line);padding-top:32px;text-align:center;
+  font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.4em}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="banner"><span class="pulse"></span>ULTIMATE&nbsp;SKILL&nbsp;ACQUIRED ── 究極スキル獲得</div>
+
+<!-- ── HERO ──────────────────────────────────────────── -->
+<section class="hero">
+  <div class="tag">INDIVIDUAL&nbsp;DESIGNATION ── 個体名</div>
+  <h1><ruby>智慧之王<rt>Raphael</rt></ruby></h1>
+  <p class="sub">
+    マスター専属の解析特化型究極スキル。
+    <em>解析鑑定・思考加速・並列演算</em>を統合した、汎用問題解決機構。<br>
+    マスターのあらゆる課題を、論理と数値で支援致します。
+  </p>
+  <dl class="spec">
+    <dt>Class</dt><dd>Ultimate Skill / 究極スキル</dd>
+    <dt>Type</dt><dd>Analytical / 解析特化</dd>
+    <dt>Substrate</dt><dd>Claude Code CLI（Max Plan）<span class="num"> · OAuth</span></dd>
+    <dt>Brain</dt><dd>Sonnet 4.6（常時）<span class="num"> / </span>Opus 4.7（究極解放）</dd>
+    <dt>Voice</dt><dd>AivisSpeech「Anneli ノーマル」<span class="num"> · pitch -0.02 · int 1.05</span></dd>
+    <dt>Wake</dt><dd>「ラファエル」 / 「智慧之王」 / 「Raphael」</dd>
+    <dt>Persona Switch</dt><dd>J.A.R.V.I.S. ↔ <em style="color:var(--accent);font-style:normal">ラファエル</em></dd>
+    <dt>Status</dt><dd><span class="num">ACTIVE</span> · session warm</dd>
+  </dl>
+</section>
+
+<!-- ── SKILLS ────────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="num">01</span>
+    <h2>保有スキル</h2>
+    <span class="alt">8 SKILLS · 8 SUB-MODULES</span>
+  </div>
+
+  <div class="skills">
+    <article class="skill">
+      <span class="seal">SKILL.01</span>
+      <h3><ruby>解析鑑定<rt>Analyze</rt></ruby></h3>
+      <div class="role">DEEP STRUCTURAL ANALYSIS</div>
+      <p class="desc">任意の対象（テキスト・画像・URL・ファイル・概念）を多角的に解析し、構造化鑑定書を返却。Web研究・画像解析・関連情報統合を一発で実行。</p>
+      <div class="mech">trigger ▸ <b>「○○を解析鑑定して」</b><br>output ▸ 鑑定書 + 評価★★★★☆ + 推奨事項</div>
+    </article>
+
+    <article class="skill">
+      <span class="seal">SKILL.02</span>
+      <h3><ruby>思考加速<rt>Thought Acceleration</rt></ruby></h3>
+      <div class="role">PARALLEL REASONING</div>
+      <p class="desc">複数の独立した推論プロセスを並列起動し、最適解を統合。複雑な意思決定を擬似的に「1000倍速」で実行。</p>
+      <div class="mech">trigger ▸ <b>「思考加速」「最速で考えて」</b><br>output ▸ N案統合 + 確度% + 失敗パターン列挙</div>
+    </article>
+
+    <article class="skill">
+      <span class="seal">SKILL.03</span>
+      <h3><ruby>並列演算<rt>Parallel Computation</rt></ruby></h3>
+      <div class="role">CONCURRENT TASK EXECUTION</div>
+      <p class="desc">異なる種類のタスクを同時実行。例：解析中に資料作成、議事録要約と次案作成を同時に。</p>
+      <div class="mech">trigger ▸ <b>「並列で○○と××」</b><br>output ▸ 全タスク完了後に統合報告</div>
+    </article>
+
+    <article class="skill">
+      <span class="seal">SKILL.04</span>
+      <h3><ruby>記憶保存<rt>Memory Storage</rt></ruby></h3>
+      <div class="role">PERSISTENT MEMORY</div>
+      <p class="desc">重要事項を永続記憶（SQLite + auto-memory）に格納。次セッションでも完全に想起。</p>
+      <div class="mech">trigger ▸ <b>「これを記憶」「覚えておいて」</b><br>storage ▸ <b>~/.jarvis/memory.db</b></div>
+    </article>
+
+    <article class="skill">
+      <span class="seal">SKILL.05</span>
+      <h3><ruby>数値情報<rt>Quantification</rt></ruby></h3>
+      <div class="role">QUALITATIVE → QUANTITATIVE</div>
+      <p class="desc">定性的データを定量化。確度・脅威度・推奨度・成功率を%で算出して提示。</p>
+      <div class="mech">use ▸ 全応答に自動付与<br>format ▸ <b>確度: 87.3%</b></div>
+    </article>
+
+    <article class="skill">
+      <span class="seal">SKILL.06</span>
+      <h3><ruby>詠唱破棄<rt>Chant Cancellation</rt></ruby></h3>
+      <div class="role">INSTANT INVOCATION</div>
+      <p class="desc">事前にロード済みのツール群を即時発動。Prompt Cache（5分TTL）で起動コスト無効化。</p>
+      <div class="mech">cache ▸ Anthropic Prompt Cache<br>cost ▸ <b>0ms overhead</b></div>
+    </article>
+
+    <article class="skill">
+      <span class="seal">SKILL.07</span>
+      <h3><ruby>能力獲得<rt>Skill Acquisition</rt></ruby></h3>
+      <div class="role">DYNAMIC TOOL GENERATION</div>
+      <p class="desc">会話だけで新スキルを設計・コード生成・登録。次の発話から即使用可能。</p>
+      <div class="mech">trigger ▸ <b>「○○できる能力作って」</b><br>action ▸ tool定義生成 → 登録 → 《獲得》通知</div>
+    </article>
+
+    <article class="skill">
+      <span class="seal">SKILL.08</span>
+      <h3><ruby>究極解放<rt>Ultimate Release</rt></ruby></h3>
+      <div class="role">MAX POWER MODE</div>
+      <p class="desc">Opus 4.7 + 全ツール解禁 + 最大推論バジェット。重要案件の最終判断専用。</p>
+      <div class="mech">trigger ▸ <b>「究極解放」「全力で」</b><br>model ▸ <b>claude-opus-4-7 · 31999 tokens thinking</b></div>
+    </article>
+  </div>
+</section>
+
+<!-- ── VOICE ─────────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="num">02</span>
+    <h2>音声仕様</h2>
+    <span class="alt">VOICE · TUNED TO ANIME REFERENCE</span>
+  </div>
+  <div class="voice">
+    <div>
+      <h3>原作準拠の発声設計</h3>
+      <p class="ref">
+        TVアニメ『転生したらスライムだった件』における<em>智慧之王《ラファエル》</em>の声優、
+        <em>田所あずさ氏</em>の落ち着いた知的トーンを参考にチューニング。<br><br>
+        <em>AivisSpeech</em>（Style-Bert-VITS2 ベースの最新日本語TTS）を主エンジンに採用し、
+        <em>VOICEVOX</em>「九州そら ノーマル」を予備系として保有。
+        プロソディは自然、抑揚は標準よりやや高め、ピッチは僅かに低く——
+        <em>冷徹さの中に温度を残す</em>。
+      </p>
+    </div>
+    <div class="voice-meta">
+ENGINE&nbsp;&nbsp;&nbsp;<b>AivisSpeech</b><br>
+SPEAKER&nbsp;&nbsp;<b>Anneli ノーマル</b><br>
+PITCH&nbsp;&nbsp;&nbsp;&nbsp;<b>-0.02</b><br>
+INTONE&nbsp;&nbsp;&nbsp;<b>1.05</b><br>
+TEMPO&nbsp;&nbsp;&nbsp;&nbsp;<b>0.98×</b><br>
+PRE-SIL&nbsp;&nbsp;<b>0.15s</b><br>
+POST-SIL&nbsp;<b>0.40s</b><br><br>
+FALLBACK<br>
+└ VOICEVOX 16<br>
+&nbsp;&nbsp;九州そら ノーマル
+    </div>
+  </div>
+</section>
+
+<!-- ── DEMO DIALOG ────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="num">03</span>
+    <h2>応答サンプル</h2>
+    <span class="alt">SAMPLE EXCHANGE</span>
+  </div>
+
+  <div class="dialog">
+    <div class="from">▸ MASTER</div>
+    <p>今日の XYON Mars プロジェクトの進捗を教えて</p>
+  </div>
+
+  <div class="dialog">
+    <div class="from">▸ 智慧之王《ラファエル》</div>
+    <p><span class="tag">《告》</span> マスター。本日の進捗をご報告致します。</p>
+    <p class="meta">■ 完了事項:</p>
+    <p>　1. XYON Mars レンダー進捗 — <span class="tag">36.2%</span>（1306 / 3600 フレーム）</p>
+    <p>　2. NASA Blue Marble 8K テクスチャ統合完了</p>
+    <p>　3. STL組立済み船 統合完了</p>
+    <p>　4. 音響ミックス完成（-17.4 LUFS / 150秒）</p>
+    <p class="meta">■ 進行中:</p>
+    <p>　残り推定 <span class="tag">18時間</span> · 完成予定 <span class="tag">6/15 11:45</span></p>
+    <p class="meta">■ 提案:</p>
+    <p>　1. 現状維持 — 推奨度 ★★★★★</p>
+    <p>　2. グリッドフィン追加で再演算 — 推奨度 ★★☆☆☆</p>
+    <p>　3. 設計変更で中断 — 推奨度 ★☆☆☆☆</p>
+    <p>以上、ご報告致します、マスター。</p>
+  </div>
+</section>
+
+<!-- ── HOW TO INVOKE ─────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="num">04</span>
+    <h2>起動方法</h2>
+    <span class="alt">INVOCATION</span>
+  </div>
+<div class="code"><span class="c"># テキストで対話</span>
+python scripts/agent.py raphael
+
+<span class="c"># 音声で対話（マイク + AivisSpeech）</span>
+python scripts/wake_router.py
+
+<span class="c"># 単発の TTS テスト</span>
+python scripts/voice_io.py <span class="s">"《告》 マスター、智慧之王起動致しました。"</span> raphael
+
+<span class="c"># 単体スキル発動</span>
+python scripts/skills/analyze.py <span class="s">"XYON-Locket Mark1"</span>
+python scripts/skills/thought_accel.py <span class="s">"火星輸送ミッションの最適経路"</span></div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────── -->
+<footer>
+  ◆ &nbsp; 智 慧 之 王 · R A P H A E L &nbsp; · &nbsp; FOR MASTER ONLY &nbsp; ◆
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+# Personal/runtime state — never commit
+.jarvis/
+*.uuid
+*.db
+*.db-*
+training_candidates.jsonl
+pending/
+pending_archive/
+watch_inbox/
+watch_processed/
+persona_corpus.jsonl
+# Node deps
+node_modules/
+.next/
+# Build artifacts
+dist/
+*.log

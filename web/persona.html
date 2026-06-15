@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JARVIS Second-Self — マスターの代わりに書く</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:        #09070A;
+  --bg-panel:  #0D0B0E;
+  --text:      #E2D9D0;
+  --muted:     #9E9088;
+  --faint:     #574F49;
+  --amber:     #C8A96E;
+  --amber-dim: rgba(200,169,110,0.12);
+  --amber-line:rgba(200,169,110,0.32);
+  --green:     #6A9B7A;
+  --red:       #9B6A6A;
+  --border:    rgba(200,169,110,0.14);
+  --serif:     "DM Serif Display", "Shippori Mincho", serif;
+  --jp-serif:  "Shippori Mincho", "DM Serif Display", serif;
+  --sans:      "IBM Plex Sans", -apple-system, sans-serif;
+  --mono:      "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ background:var(--bg); color:var(--text); }
+body{
+  font-family:var(--sans);
+  font-weight:300;
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"palt" 1;
+}
+
+a{ color:var(--amber); text-decoration:none; border-bottom:1px solid var(--amber-line); }
+a:hover{ color:var(--text); border-bottom-color:var(--text); }
+
+::selection{ background:var(--amber); color:var(--bg); }
+
+/* ── Stage ─────────────────────────────────────────────── */
+.stage{
+  max-width:980px;
+  margin:0 auto;
+  padding:48px 56px 96px;
+}
+
+/* ── Top meta strip ─────────────────────────────────────── */
+.meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.08em;
+  color:var(--muted);
+  padding-bottom:32px;
+  border-bottom:1px solid var(--border);
+}
+.meta .left{ display:flex; gap:24px; }
+.meta .left b{ color:var(--amber); font-weight:500; }
+.meta .right{ color:var(--faint); }
+
+/* ── Hero ──────────────────────────────────────────────── */
+.hero{
+  padding:108px 0 96px;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.hero .kicker{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:32px;
+  display:flex; align-items:center; gap:14px;
+}
+.hero .kicker::before{
+  content:""; display:block; width:42px; height:1px; background:var(--amber);
+}
+.hero h1{
+  font-family:var(--jp-serif);
+  font-weight:500;
+  font-size:clamp(40px, 5.6vw, 64px);
+  line-height:1.18;
+  letter-spacing:-0.005em;
+  color:var(--text);
+  margin-bottom:28px;
+  max-width:720px;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--amber);
+  font-family:var(--serif);
+}
+.hero .sub{
+  font-family:var(--sans);
+  font-weight:300;
+  font-size:17px;
+  line-height:1.65;
+  color:var(--muted);
+  max-width:560px;
+  letter-spacing:0.01em;
+}
+.hero .signature{
+  position:absolute;
+  right:0; top:108px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--faint);
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+}
+
+/* ── Section frame ─────────────────────────────────────── */
+section{ padding:80px 0; border-bottom:1px solid var(--border); }
+section:last-of-type{ border-bottom:0; }
+
+.label{
+  display:flex; align-items:baseline; gap:18px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:0.24em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:36px;
+}
+.label .num{
+  color:var(--amber);
+  font-weight:500;
+}
+.label .line{
+  flex:1; height:1px; background:var(--border);
+  align-self:center;
+}
+
+.section-title{
+  font-family:var(--jp-serif);
+  font-weight:500;
+  font-size:30px;
+  line-height:1.3;
+  color:var(--text);
+  margin-bottom:28px;
+  max-width:680px;
+  letter-spacing:0.005em;
+}
+
+.lede{
+  font-family:var(--sans);
+  font-weight:300;
+  font-size:16px;
+  line-height:1.75;
+  color:var(--muted);
+  max-width:620px;
+  margin-bottom:48px;
+}
+.lede strong{
+  color:var(--text);
+  font-weight:500;
+  border-bottom:1px solid var(--amber-line);
+  padding-bottom:1px;
+}
+
+/* ── Channel manifest ─────────────────────────────────── */
+.channels{
+  display:grid;
+  grid-template-columns: 180px 1fr;
+  border-top:1px solid var(--border);
+}
+.channels .row{
+  display:contents;
+}
+.channels .row > *{
+  padding:18px 0;
+  border-bottom:1px solid var(--border);
+}
+.channels .ch{
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--amber);
+  letter-spacing:0.04em;
+}
+.channels .desc{
+  font-family:var(--sans);
+  font-size:14px;
+  color:var(--text);
+  font-weight:300;
+}
+.channels .desc small{
+  display:block;
+  margin-top:4px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.04em;
+  color:var(--faint);
+}
+
+.embargo{
+  margin-top:48px;
+  padding:24px 28px;
+  border-left:2px solid var(--amber);
+  background:var(--bg-panel);
+}
+.embargo h4{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:10px;
+  font-weight:500;
+}
+.embargo p{
+  font-family:var(--jp-serif);
+  font-weight:500;
+  font-size:19px;
+  line-height:1.55;
+  color:var(--text);
+}
+
+/* ── Personas — two faces ─────────────────────────────── */
+.personas{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:0;
+  border-top:1px solid var(--border);
+}
+.persona{
+  padding:36px 0 36px 0;
+  border-bottom:1px solid var(--border);
+}
+.persona + .persona{
+  padding-left:48px;
+  border-left:1px solid var(--border);
+}
+.persona .name{
+  font-family:var(--jp-serif);
+  font-weight:500;
+  font-size:26px;
+  letter-spacing:0.005em;
+  color:var(--text);
+  margin-bottom:6px;
+}
+.persona .role{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:24px;
+}
+.persona dl{
+  display:grid;
+  grid-template-columns: 84px 1fr;
+  row-gap:12px;
+  font-size:13px;
+  line-height:1.6;
+}
+.persona dt{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.08em;
+  color:var(--faint);
+  text-transform:uppercase;
+}
+.persona dd{
+  color:var(--text);
+  font-weight:300;
+}
+.persona .sample{
+  margin-top:24px;
+  padding-top:18px;
+  border-top:1px dashed var(--border);
+  font-family:var(--jp-serif);
+  font-style:italic;
+  font-size:14px;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+/* ── Subcommand register ─────────────────────────────── */
+.register{
+  margin-top:8px;
+  font-family:var(--mono);
+  font-size:12.5px;
+  line-height:1.95;
+  color:var(--text);
+}
+.register .group{
+  display:grid;
+  grid-template-columns: 160px 1fr;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  align-items:start;
+}
+.register .group:first-child{ border-top:1px solid var(--border); }
+.register .group .h{
+  font-size:10px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--amber);
+  padding-top:3px;
+}
+.register .group .cmds span{
+  display:inline-block;
+  margin-right:18px;
+  margin-bottom:4px;
+  color:var(--text);
+}
+.register .group .cmds .arg{
+  color:var(--faint);
+}
+
+/* ── Flow ─────────────────────────────────────────────── */
+.flow{
+  display:grid;
+  grid-template-columns: 36px 1fr;
+  column-gap:24px;
+  margin-top:8px;
+}
+.flow .stem{
+  grid-column:1;
+  background-image:linear-gradient(var(--amber-line) 50%, transparent 50%);
+  background-size:1px 8px;
+  background-repeat:repeat-y;
+  background-position:center top;
+}
+.flow .nodes{
+  grid-column:2;
+  display:flex; flex-direction:column;
+  gap:26px;
+}
+.flow .node{
+  position:relative;
+}
+.flow .node::before{
+  content:"";
+  position:absolute;
+  left:-37px;
+  top:8px;
+  width:11px; height:11px;
+  border:1px solid var(--amber);
+  background:var(--bg);
+  transform:rotate(45deg);
+}
+.flow .node .stage-name{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:4px;
+}
+.flow .node .what{
+  font-family:var(--jp-serif);
+  font-weight:500;
+  font-size:18px;
+  color:var(--text);
+  line-height:1.45;
+}
+.flow .node .how{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--muted);
+  margin-top:6px;
+  line-height:1.7;
+}
+.flow .node.terminal::before{
+  background:var(--amber);
+}
+.flow .node.terminal .what{
+  color:var(--amber);
+}
+
+/* ── Numbers paragraph ─────────────────────────────────── */
+.figures{
+  font-family:var(--jp-serif);
+  font-weight:500;
+  font-size:21px;
+  line-height:1.65;
+  color:var(--text);
+  letter-spacing:0.005em;
+  max-width:680px;
+}
+.figures b{
+  color:var(--amber);
+  font-weight:500;
+}
+.figures small{
+  display:block;
+  margin-top:24px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--faint);
+  letter-spacing:0.06em;
+  line-height:1.7;
+}
+
+/* ── Constraints ───────────────────────────────────────── */
+.constraints{
+  margin-top:8px;
+}
+.constraint{
+  display:grid;
+  grid-template-columns: 36px 1fr;
+  column-gap:20px;
+  padding:18px 0;
+  border-bottom:1px solid var(--border);
+}
+.constraint:first-child{ border-top:1px solid var(--border); }
+.constraint .mark{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--red);
+  letter-spacing:0.12em;
+  padding-top:2px;
+}
+.constraint .body{}
+.constraint .title{
+  font-family:var(--jp-serif);
+  font-weight:500;
+  font-size:18px;
+  line-height:1.4;
+  color:var(--text);
+  margin-bottom:4px;
+}
+.constraint .note{
+  font-family:var(--sans);
+  font-size:13.5px;
+  line-height:1.7;
+  color:var(--muted);
+  max-width:560px;
+}
+.constraint .note code{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--amber);
+  background:var(--amber-dim);
+  padding:1px 6px;
+}
+
+/* ── Footer ────────────────────────────────────────────── */
+footer{
+  margin-top:0;
+  padding:48px 0 0;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.12em;
+  color:var(--muted);
+}
+footer .glyph{
+  font-family:var(--jp-serif);
+  font-style:italic;
+  font-size:14px;
+  letter-spacing:0;
+  color:var(--amber);
+}
+
+/* ── Reveal ────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.hero, section, footer{
+  animation: fadeIn 0.7s ease-out both;
+}
+.hero{ animation-delay:0.05s; }
+section:nth-of-type(1){ animation-delay:0.15s; }
+section:nth-of-type(2){ animation-delay:0.25s; }
+section:nth-of-type(3){ animation-delay:0.35s; }
+section:nth-of-type(4){ animation-delay:0.45s; }
+section:nth-of-type(5){ animation-delay:0.55s; }
+footer{ animation-delay:0.7s; }
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 720px){
+  .stage{ padding:32px 24px 64px; }
+  .hero{ padding:64px 0 56px; }
+  .hero .signature{ display:none; }
+  .channels{ grid-template-columns: 1fr; }
+  .channels .row > *{ padding:14px 0 4px; border-bottom:0; }
+  .channels .row > *:last-child{ padding-bottom:18px; border-bottom:1px solid var(--border); }
+  .personas{ grid-template-columns: 1fr; }
+  .persona + .persona{ padding-left:0; border-left:0; }
+  .register .group{ grid-template-columns: 1fr; row-gap:6px; }
+}
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <div class="meta">
+    <div class="left">
+      <span>JARVIS / 智慧之王《ラファエル》</span>
+      <b>SECOND-SELF</b>
+    </div>
+    <div class="right">v0.9.0 · 2026-06-14</div>
+  </div>
+
+  <!-- ── HERO ─────────────────────────────────────────── -->
+  <div class="hero">
+    <div class="kicker">draft engine · for masters only</div>
+    <h1>
+      マスターの代わりに書く。<br>
+      だが、<em>絶対に送らない。</em>
+    </h1>
+    <p class="sub">
+      Discord、X、Gmail、LINE、Slack、iMessage、その他あらゆる文字の出入口に、マスターの文体で代筆を返すローカル AI。送信ボタンは常にマスターの指の下にある。
+    </p>
+    <div class="signature">M.&nbsp;Mukaichi　·　designed for one operator</div>
+  </div>
+
+  <!-- ── §1 何ができるか ─────────────────────────────── -->
+  <section>
+    <div class="label"><span class="num">§01</span><span>capabilities</span><span class="line"></span></div>
+    <h2 class="section-title">届いた文に、マスターの声で返す。</h2>
+    <p class="lede">
+      届くメッセージはチャンネルによって温度が違う。<strong>同じ文体は出さない。</strong> persona は各窓口の規範（文字数、改行、絵文字密度、敬語の度合い）を内部に持つ。出力は常に下書き、署名前。
+    </p>
+
+    <div class="channels">
+      <div class="row">
+        <div class="ch">discord</div>
+        <div class="desc">DM・チャンネル返信の草案<small>persona discord --from NAME --text "..."</small></div>
+      </div>
+      <div class="row">
+        <div class="ch">x · twitter</div>
+        <div class="desc">reply / post / read / マルチツイートスレッド<small>persona x thread "topic" --tweets 5</small></div>
+      </div>
+      <div class="row">
+        <div class="ch">gmail</div>
+        <div class="desc">未読要約 + マスター文体の返信下書き<small>persona gmail --n 5</small></div>
+      </div>
+      <div class="row">
+        <div class="ch">line · slack · imessage</div>
+        <div class="desc">チャンネル別の文字数・トーン規範に沿った代筆<small>persona line --from NAME --text "..."</small></div>
+      </div>
+      <div class="row">
+        <div class="ch">instagram dm · facebook</div>
+        <div class="desc">くだけ・親しい間柄向けの返信案<small>persona instagram_dm --from NAME --text "..."</small></div>
+      </div>
+      <div class="row">
+        <div class="ch">compose email</div>
+        <div class="desc">件名＋本文＋署名の整形メール 2 案<small>persona compose email --to "..." --intent "..."</small></div>
+      </div>
+      <div class="row">
+        <div class="ch">compose blog</div>
+        <div class="desc">タイトル候補・アウトライン・本文<small>persona compose blog --topic "..."</small></div>
+      </div>
+    </div>
+
+    <div class="embargo">
+      <h4>Hard rule</h4>
+      <p>どのチャンネルでも、生成物は <em style="font-style:normal;color:var(--amber)">draft</em> として `.jarvis/pending/` に置く。マスターの承認なしに、出力が外へ出る経路は存在しない。</p>
+    </div>
+  </section>
+
+  <!-- ── §2 二つの人格 ────────────────────────────────── -->
+  <section>
+    <div class="label"><span class="num">§02</span><span>personae</span><span class="line"></span></div>
+    <h2 class="section-title">解析と日常、二つの顔。</h2>
+    <p class="lede">
+      <strong>智慧之王《ラファエル》</strong>は解析特化、淡々と数値とタグで応答する究極スキル。<strong>JARVIS</strong> はトニー・スターク風の常駐司令補佐、軽快に先回りする。マスターが呼んだ名前で人格が切り替わる。
+    </p>
+
+    <div class="personas">
+      <div class="persona">
+        <div class="name">智慧之王《ラファエル》</div>
+        <div class="role">analysis · second persona</div>
+        <dl>
+          <dt>tone</dt><dd>常に敬語、感情を抑え、冷徹に。</dd>
+          <dt>tags</dt><dd>《告》《解》《提案》《警告》《詠唱》《草案》</dd>
+          <dt>skills</dt><dd>解析鑑定 · 思考加速 · 並列演算 · 記憶保存 · 第二人格 · 究極解放</dd>
+          <dt>address</dt><dd>マスター</dd>
+        </dl>
+        <p class="sample">《告》 マスター。確度 96.4%、提案致します。1. 案A — 推奨度 ★★★★★ / 成功率 78%。以上、ご報告致します、マスター。</p>
+      </div>
+      <div class="persona">
+        <div class="name">J.A.R.V.I.S.</div>
+        <div class="role">daily · default persona</div>
+        <dl>
+          <dt>tone</dt><dd>穏やか、乾いた間、たまの先回り。</dd>
+          <dt>tags</dt><dd>なし（プレーンな散文）</dd>
+          <dt>address</dt><dd>マスター / Sir</dd>
+          <dt>memory</dt><dd><code style="font-family:var(--mono);font-size:12px;color:var(--amber)">--memory</code> で memory.db から関連注入</dd>
+        </dl>
+        <p class="sample">本日の予定は 3 件、マスター。10:00 Mars review、14:30 Investor sync、19:00 Dinner（要確認）。最初の資料、用意を始めますか。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── §3 構成 ─────────────────────────────────────── -->
+  <section>
+    <div class="label"><span class="num">§03</span><span>register · bin/persona</span><span class="line"></span></div>
+    <h2 class="section-title">単一のコマンド、30 を超える発令。</h2>
+    <p class="lede">
+      `bin/persona` は全機能の入り口。サブコマンドはチャンネル別の代筆、コーパス管理、自走ループ、診断、バックアップ、検索の各群に分かれる。
+    </p>
+
+    <div class="register">
+      <div class="group">
+        <div class="h">channels</div>
+        <div class="cmds">
+          <span>discord</span><span>x reply</span><span>x post</span><span>x read</span><span>x thread</span>
+          <span>gmail</span><span>line</span><span>slack</span><span>imessage</span>
+          <span>instagram_dm</span><span>facebook_dm</span><span>compose email</span><span>compose blog</span>
+        </div>
+      </div>
+      <div class="group">
+        <div class="h">corpus</div>
+        <div class="cmds">
+          <span>corpus add</span><span>corpus stats</span><span>corpus sample</span><span>corpus list</span>
+          <span>corpus seed-dir <span class="arg">&lt;path&gt;</span></span><span>harvest</span><span>session-harvest</span>
+        </div>
+      </div>
+      <div class="group">
+        <div class="h">loop</div>
+        <div class="cmds">
+          <span>watch</span><span>inbox-http</span><span>pending</span><span>pending-tui</span>
+          <span>pending-tui <span class="arg">--voice</span></span>
+        </div>
+      </div>
+      <div class="group">
+        <div class="h">search</div>
+        <div class="cmds">
+          <span>search <span class="arg">"query"</span></span><span>search <span class="arg">--sources …</span></span>
+        </div>
+      </div>
+      <div class="group">
+        <div class="h">ops</div>
+        <div class="cmds">
+          <span>doctor</span><span>test</span><span>smoke</span><span>status</span><span>flashmoe</span>
+          <span>init</span><span>daily</span><span>demo</span><span>privacy</span><span>backup</span><span>version</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── §4 データフロー ────────────────────────────── -->
+  <section>
+    <div class="label"><span class="num">§04</span><span>data flow</span><span class="line"></span></div>
+    <h2 class="section-title">受信から手動送信まで、六段。</h2>
+    <p class="lede">
+      草案は人手を通る前提で設計されている。流れは線形、各段で kill switch が効く。
+    </p>
+
+    <div class="flow">
+      <div class="stem"></div>
+      <div class="nodes">
+        <div class="node">
+          <div class="stage-name">01 · ingress</div>
+          <div class="what">外部から文字が届く</div>
+          <div class="how">CLI 直入力 · inbox-http (POST /draft) · watch_inbox/*.in</div>
+        </div>
+        <div class="node">
+          <div class="stage-name">02 · corpus</div>
+          <div class="what">マスターの文体を引き込む</div>
+          <div class="how">persona_corpus.jsonl から source + tone + kanji-overlap でランク</div>
+        </div>
+        <div class="node">
+          <div class="stage-name">03 · raphael</div>
+          <div class="what">下書きを生成する</div>
+          <div class="how">claude -p · sonnet 4.6 / haiku 4.5 / opus 4.7 切替</div>
+        </div>
+        <div class="node">
+          <div class="stage-name">04 · privacy</div>
+          <div class="what">秘密と PII を検査する</div>
+          <div class="how">AWS · Anthropic · OpenAI · GitHub · Stripe · JWT · 電話 · CC (Luhn)</div>
+        </div>
+        <div class="node">
+          <div class="stage-name">05 · pending</div>
+          <div class="what">マスターの裁可を待つ</div>
+          <div class="how">.jarvis/pending/*.draft — pending-tui / Next.js / pending-tui --voice (Whisper)</div>
+        </div>
+        <div class="node terminal">
+          <div class="stage-name">06 · egress</div>
+          <div class="what">マスターが手で送る</div>
+          <div class="how">自動送信の経路は存在しない</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── §5 数値 ─────────────────────────────────────── -->
+  <section>
+    <div class="label"><span class="num">§05</span><span>figures</span><span class="line"></span></div>
+    <h2 class="section-title">いまの形。</h2>
+    <p class="figures">
+      <b>31</b> のスキルファイル、<b>30</b> を超える bin/persona サブコマンド、<b>9 / 9</b> の E2E スモークが通過。<b>12</b> 回のバックアップが /Volumes/2 に積まれ、運用コストは月 <b>$0</b>。AivisSpeech / VOICEVOX / Whisper / FlashMoE は全てローカル、Claude は Max 枠の中で動く。
+      <small>
+        VERSION 0.9.0 · build 2026-06-14 · backups managed by persona backup<br>
+        local model inventory: jarvis-1.7b · flashmoe-16b · flashmoe-20b · qwen3-vl-2b · qwen3-30b
+      </small>
+    </p>
+  </section>
+
+  <!-- ── §6 制約 ─────────────────────────────────────── -->
+  <section>
+    <div class="label"><span class="num">§06</span><span>absolute constraints</span><span class="line"></span></div>
+    <h2 class="section-title">守られる四つの線。</h2>
+    <p class="lede">
+      これらは仕様であって設定ではない。プロンプトでもフラグでも上書きできない。
+    </p>
+
+    <div class="constraints">
+      <div class="constraint">
+        <div class="mark">i</div>
+        <div class="body">
+          <div class="title">自動送信は存在しない。</div>
+          <div class="note">いかなるチャンネル、いかなるモードでも、マスターの手を経ずに出力が外部に届く経路は実装されない。承認 UI も「送信」を持たず、コピーかファイル参照のみ。</div>
+        </div>
+      </div>
+      <div class="constraint">
+        <div class="mark">ii</div>
+        <div class="body">
+          <div class="title">シークレットはコードに乗らない。</div>
+          <div class="note">API キー、トークン、秘密鍵は環境変数か別ファイルから読む。<code>persona privacy</code> が草案・コーパス・pending を継続的に走査する。</div>
+        </div>
+      </div>
+      <div class="constraint">
+        <div class="mark">iii</div>
+        <div class="body">
+          <div class="title">1 M トークンモデルは起動しない。</div>
+          <div class="note">マスターの方針により、<code>claude-opus-4-5-20251101</code> 等の 1M コンテキストモデルは禁則。プロンプトに含まれた場合も拒否する。</div>
+        </div>
+      </div>
+      <div class="constraint">
+        <div class="mark">iv</div>
+        <div class="body">
+          <div class="title">kill switch は常に効く。</div>
+          <div class="note"><code>touch .jarvis/STOP</code> で watch_loop、launchd デーモン、すべての自走系が即座に停止する。再開はファイル削除と launchctl kickstart。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>built for one operator · 智慧之王《ラファエル》× J.A.R.V.I.S.</div>
+    <div class="glyph">《以上、ご報告致します、マスター。》</div>
+  </footer>
+
+</div>
+</body>
+</html>

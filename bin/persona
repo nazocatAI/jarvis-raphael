@@ -1,0 +1,390 @@
+#!/bin/bash
+# persona — unified entry to the second-self skills
+#
+# Usage:
+#   persona discord --from "Alice" --text "今度ご飯どう？"
+#   persona x reply "GPT-5.5 Proすごい" --context "AI界隈の知人"
+#   persona x post  "JARVIS第二人格モードの進捗"
+#   persona x read  https://x.com/YoneRai12/status/...
+#   persona corpus add --source x --text "..."
+#   persona corpus stats
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")/.." && pwd)"
+SKILLS="$ROOT/scripts/skills"
+
+case "${1:-}" in
+  discord)
+    shift
+    exec python3 "$SKILLS/discord_persona.py" "$@"
+    ;;
+  x|twitter)
+    shift
+    sub="${1:-}"; shift || true
+    case "$sub" in
+      reply) exec python3 "$SKILLS/x_persona.py" --reply "$@" ;;
+      post)  exec python3 "$SKILLS/x_persona.py" --post  "$@" ;;
+      read)  exec python3 "$SKILLS/x_persona.py" --read  "$@" ;;
+      thread) exec python3 "$SKILLS/x_thread.py" "$@" ;;
+      *)
+        echo "persona x {reply|post|read|thread} ..." >&2
+        exit 2
+        ;;
+    esac
+    ;;
+  gmail|mail)
+    shift
+    exec python3 "$SKILLS/gmail_persona.py" "$@"
+    ;;
+  compose)
+    shift
+    sub="${1:-}"; shift || true
+    case "$sub" in
+      email)        exec python3 "$SKILLS/compose_email.py"        "$@" ;;
+      blog)         exec python3 "$SKILLS/compose_blog.py"         "$@" ;;
+      letter)       exec python3 "$SKILLS/compose_letter.py"       "$@" ;;
+      presentation) exec python3 "$SKILLS/compose_presentation.py" "$@" ;;
+      announcement)    exec python3 "$SKILLS/compose_announcement.py"    "$@" ;;
+      bio)             exec python3 "$SKILLS/compose_bio.py"             "$@" ;;
+      meeting-notes)   exec python3 "$SKILLS/compose_meeting_notes.py"   "$@" ;;
+      investor-update) exec python3 "$SKILLS/compose_investor_update.py" "$@" ;;
+      review-response) exec python3 "$SKILLS/compose_review_response.py" "$@" ;;
+      linkedin-post)   exec python3 "$SKILLS/compose_linkedin_post.py"   "$@" ;;
+      press-release)   exec python3 "$SKILLS/compose_press_release.py"   "$@" ;;
+      case-study)      exec python3 "$SKILLS/compose_case_study.py"      "$@" ;;
+      recommendation-letter) exec python3 "$SKILLS/compose_recommendation_letter.py" "$@" ;;
+      decline)         exec python3 "$SKILLS/compose_decline.py"         "$@" ;;
+      *)
+        echo "persona compose {email|blog|letter|presentation|announcement|bio|meeting-notes|investor-update|review-response|linkedin-post|press-release|case-study|recommendation-letter|decline} ..." >&2
+        exit 2
+        ;;
+    esac
+    ;;
+  search)
+    shift
+    exec python3 "$SKILLS/persona_search.py" "$@"
+    ;;
+  line|slack|imessage|instagram_dm|facebook_dm)
+    CH="$1"; shift
+    exec python3 "$SKILLS/channel_persona.py" --channel "$CH" "$@"
+    ;;
+  status)
+    shift
+    exec python3 "$SKILLS/persona_status.py" "$@"
+    ;;
+  quick)
+    shift
+    exec python3 "$SKILLS/persona_quick.py" "$@"
+    ;;
+  flashmoe)
+    shift
+    exec python3 "$SKILLS/flashmoe_status.py" "$@"
+    ;;
+  agent-stats)
+    shift
+    exec python3 "$SKILLS/persona_agent_stats.py" "$@"
+    ;;
+  metrics)
+    shift
+    exec python3 "$SKILLS/persona_metrics.py" "$@"
+    ;;
+  dashboard)
+    shift
+    exec python3 "$SKILLS/persona_dashboard.py" "$@"
+    ;;
+  pitch)
+    shift
+    exec python3 "$SKILLS/persona_pitch.py" "$@"
+    ;;
+  init)
+    shift
+    exec python3 "$SKILLS/persona_init.py" "$@"
+    ;;
+  shell|repl)
+    shift
+    exec python3 "$SKILLS/persona_shell.py" "$@"
+    ;;
+  autonomy)
+    shift
+    exec python3 "$SKILLS/persona_autonomy.py" "$@"
+    ;;
+  voice)
+    shift
+    exec python3 "$SKILLS/persona_voice_conversation.py" "$@"
+    ;;
+  voice-stats)
+    shift
+    exec python3 "$SKILLS/persona_voice_stats.py" "$@"
+    ;;
+  voice-history)
+    shift
+    exec python3 "$SKILLS/persona_voice_history.py" "$@"
+    ;;
+  voice-summarize)
+    shift
+    exec python3 "$SKILLS/persona_voice_summarize.py" "$@"
+    ;;
+  voice-diary)
+    shift
+    exec python3 "$SKILLS/persona_voice_diary.py" "$@"
+    ;;
+  speak)
+    shift
+    exec python3 "$SKILLS/persona_speak.py" "$@"
+    ;;
+  imessage-watch)
+    shift
+    exec python3 "$SKILLS/imessage_poller.py" "$@"
+    ;;
+  obsidian-watch)
+    shift
+    exec python3 "$SKILLS/obsidian_watcher.py" "$@"
+    ;;
+  poll-all)
+    shift
+    exec python3 "$SKILLS/persona_poll_all.py" "$@"
+    ;;
+  thoughts)
+    shift
+    exec python3 "$SKILLS/persona_thoughts.py" "$@"
+    ;;
+  permissions)
+    shift
+    exec python3 "$SKILLS/persona_permissions.py" "$@"
+    ;;
+  quickstart)
+    shift
+    exec python3 "$SKILLS/persona_quickstart.py" "$@"
+    ;;
+  uninstall)
+    shift
+    exec python3 "$SKILLS/persona_uninstall.py" "$@"
+    ;;
+  digest)
+    shift
+    exec python3 "$SKILLS/persona_digest.py" "$@"
+    ;;
+  harvest)
+    shift
+    exec python3 "$SKILLS/persona_harvest.py" "$@"
+    ;;
+  session-harvest)
+    shift
+    exec python3 "$SKILLS/session_harvest.py" "$@"
+    ;;
+  inbox-http)
+    shift
+    exec python3 "$SKILLS/inbox_http.py" "$@"
+    ;;
+  daily|report)
+    shift
+    exec python3 "$SKILLS/persona_daily.py" "$@"
+    ;;
+  today|briefing)
+    shift
+    exec python3 "$SKILLS/persona_today.py" "$@"
+    ;;
+  reminders)
+    shift
+    exec python3 "$SKILLS/persona_reminders.py" "$@"
+    ;;
+  calendar|cal)
+    shift
+    exec python3 "$SKILLS/persona_calendar.py" "$@"
+    ;;
+  notes)
+    shift
+    exec python3 "$SKILLS/persona_notes.py" "$@"
+    ;;
+  install-daemons|daemons-install)
+    shift
+    exec bash "$ROOT/scripts/launchagent/install-all.sh" "$@"
+    ;;
+  uninstall-daemons|daemons-uninstall)
+    shift
+    exec bash "$ROOT/scripts/launchagent/uninstall-all.sh" "$@"
+    ;;
+  demo|tour)
+    shift
+    exec python3 "$SKILLS/persona_demo.py" "$@"
+    ;;
+  backup)
+    shift
+    exec python3 "$SKILLS/persona_backup.py" "$@"
+    ;;
+  export)
+    shift
+    exec python3 "$SKILLS/persona_export.py" "$@"
+    ;;
+  import)
+    shift
+    exec python3 "$SKILLS/persona_import.py" "$@"
+    ;;
+  log)
+    shift
+    exec python3 "$SKILLS/persona_log.py" "$@"
+    ;;
+  prune-archive)
+    shift
+    exec python3 "$SKILLS/persona_prune_archive.py" "$@"
+    ;;
+  privacy)
+    shift
+    exec python3 "$SKILLS/privacy_filter.py" "$@"
+    ;;
+  feedback)
+    shift
+    exec python3 "$SKILLS/persona_feedback.py" "$@"
+    ;;
+  version|--version|-V)
+    cat "$(cd "$SKILLS/../.." && pwd)/VERSION" 2>/dev/null || echo "unknown"
+    ;;
+  changelog)
+    shift
+    exec python3 "$SKILLS/persona_changelog.py" "$@"
+    ;;
+  timeline)
+    shift
+    exec python3 "$SKILLS/persona_timeline.py" "$@"
+    ;;
+  corpus)
+    shift
+    if [ "${1:-}" = "seed-dir" ]; then
+      shift
+      exec python3 "$SKILLS/persona_seed.py" "$@"
+    fi
+    if [ "${1:-}" = "score" ]; then
+      shift
+      exec python3 "$SKILLS/persona_corpus_score.py" "$@"
+    fi
+    if [ "${1:-}" = "dedupe" ]; then
+      shift
+      exec python3 "$SKILLS/persona_corpus_dedupe.py" "$@"
+    fi
+    if [ "${1:-}" = "obsidian-curate" ]; then
+      shift
+      exec python3 "$SKILLS/persona_obsidian_curate.py" "$@"
+    fi
+    exec python3 "$SKILLS/persona_corpus.py" "$@"
+    ;;
+  pending-tui|review)
+    shift
+    exec python3 "$SKILLS/persona_pending_tui.py" "$@"
+    ;;
+  doctor)
+    shift
+    exec python3 "$SKILLS/persona_doctor.py" "$@"
+    ;;
+  test)
+    shift
+    exec python3 "$SKILLS/persona_test.py" "$@"
+    ;;
+  smoke)
+    shift
+    exec python3 "$SKILLS/persona_smoke.py" "$@"
+    ;;
+  watch)
+    shift
+    exec python3 "$SKILLS/watch_loop.py" "$@"
+    ;;
+  pending)
+    shift
+    ls -la "$(cd "$SKILLS/../.." && pwd)/.jarvis/pending/" 2>/dev/null || echo "(no pending drafts)"
+    ;;
+  training-capture)
+    shift
+    exec python3 "$SKILLS/training_capture.py" "$@"
+    ;;
+  ""|-h|--help)
+    cat <<'EOF'
+persona — JARVIS second-self entry
+
+  persona discord --from NAME --text "..."           # Discord reply draft
+  persona x reply  "tweet body" [--context ...]      # X reply draft
+  persona x post   "topic"                           # X fresh post draft
+  persona x read   <url>                             # X status summary
+  persona x thread "topic" --tweets N                 # マルチツイートスレッド
+  persona gmail    [--n N] [--search Q] [--no-drafts] # Gmail summarize+draft
+  persona compose email --to "..." --intent "..."     # 整形メール（件名+本文）
+  persona compose blog  --topic "..."                 # ブログ記事下書き
+  persona compose letter --to NAME --intent "..."     # 日本語手紙 (拝啓〜敬具)
+  persona compose presentation --topic "..." [--slides N] # ピッチ・LT・社内提案アウトライン
+  persona compose announcement [--version V] [--form tweet/blog/bullets/discord/email] # リリースアナウンス
+  persona compose bio [--form x/linkedin/speaker/signature/readme] # 自己紹介プロフィール
+  persona compose meeting-notes [--raw "..."] [--topic "..."]    # 議事録整理
+  persona compose investor-update --period "..." [--kpi "..."]    # 月次投資家アップデート
+  persona compose review-response --rating N --text "..."         # レビュー返信草案
+  persona compose linkedin-post --topic "..." [--form case-study] # LinkedIn 投稿
+  persona compose press-release --topic "..." [--who/--when/--where] # プレスリリース 5W1H
+  persona compose case-study --client "..." [--challenge --result]  # SaaS 風ケーススタディ
+  persona compose recommendation-letter --candidate NAME [--purpose hire/grad]   # 推薦状
+  persona compose decline --kind sales/speaking/... --topic --reason             # お断り文
+  persona search "query" [--sources S,T]              # コーパス+履歴の全文検索
+  persona line     --from NAME --text "..."           # LINE reply draft
+  persona slack    --from NAME --text "..."           # Slack reply draft
+  persona imessage --from NAME --text "..."           # iMessage reply draft
+  persona instagram_dm --from NAME --text "..."       # Instagram DM draft
+  persona facebook_dm  --from NAME --text "..."       # FB Messenger draft
+  persona status                                      # live dashboard
+  persona quick                                       # 一発要約 (dashboard + timeline + corpus)
+  persona flashmoe                                    # local model + calibration state
+  persona agent-stats [--since 24h] [--slowest N]     # latency 詳細分析
+  persona metrics [--serve] [--textfile PATH]         # Prometheus-format metrics
+  persona dashboard [--watch] [--interval N]          # 端末ダッシュボード
+  persona pitch [--form tweet/blurb/bullets/paragraph] # システム自己紹介を生成
+  persona init                                        # first-run bootstrap
+  persona shell                                       # Python REPL (modules pre-loaded)
+  persona autonomy [--interval N] [--persona R/J/alt] [--dry-run] # 自走スレッド (Raphael + JARVIS)
+  persona voice [--persona R/J] [--whisper tiny/base/small] [--no-wake-word] # 継続音声会話
+  persona voice-stats [--since 24h] [--slowest N]                  # 音声会話の詳細分析
+  persona voice-history [--sessions N] [--search Q] [--date YYYY-MM-DD] # 会話履歴閲覧
+  persona voice-summarize [--today/--last] [--commit-to-memory]   # 会話要約 → memory.db
+  persona voice-diary [--vault PATH] [--tag T] [--no-cleanup]      # 声でメモ → Obsidian Vault
+  persona speak [TEXT] [--persona R/J] [--strip-md] [--skip-headings] # TTS パイプ
+  persona imessage-watch [--interval 30] [--allowlist alice,bob]  # iMessage → watch_inbox 自動ブリッジ
+  persona obsidian-watch [--vault PATH] [--interval 60] [--since 7d] # Obsidian 新ノート監視
+  persona poll-all [--no-imessage] [--no-obsidian] [--once]        # 統合ポーラ (iMessage + Obsidian)
+  persona thoughts [--persona R/J] [--type T] [--actionable] [--pending]  # 思考ログ閲覧
+  persona permissions [--list] [--approve F] [--reject F]                # 許可申請レビュー
+  persona quickstart [--yes] [--no-draft]             # 対話的セットアップ (60秒)
+  persona uninstall [--deep] [--dry-run] [--yes]      # launchd 解除 + ログ削除
+  persona digest [--days N] [--narrate]               # 週次ダイジェスト
+  persona harvest [--limit N] [--dry-run]             # claude-mem からマスター発話を収集
+  persona session-harvest [--limit N] [--since 7d]    # Claude Code セッションから抽出
+  persona inbox-http [--port N] [--bind A]            # webhook 受信 → watch_inbox 投入
+  persona daily [--days N] [--narrate]                # 日報サマリ
+  persona today [--persona R/J] [--narrate]           # 朝一括ブリーフィング
+  persona reminders [--due today/overdue] [--list NAME] [--speak] # macOS Reminders
+  persona calendar [--range today/tomorrow/week] [--calendar NAME] [--speak] # macOS Calendar
+  persona notes [--since 7d] [--search WORD] [--to-corpus]        # macOS Notes
+  persona install-daemons                             # launchd 全 5 daemon 一括導入 (idempotent)
+  persona uninstall-daemons                           # launchd 全解除
+  persona demo [--quick]                              # 60秒システムツアー
+  persona backup [--list] [--prune-older-than 7d]     # /Volumes/2 へバックアップ
+  persona export [--dst PATH] [--dry-run]             # 移植用 .tar.gz バンドル
+  persona import <archive> [--dst PATH] [--verify-only] # バンドル復元
+  persona log [--tail N] [--follow] [--grep PAT]      # watch_loop ログ閲覧
+  persona prune-archive [--older-than 30d] [--gzip]   # pending_archive 整理
+  persona privacy scan|scan-corpus|scan-pending       # 秘密情報スキャナ
+  persona feedback good|bad|neutral --id ID           # 草案の品質評価
+  persona feedback list|stats|walk                    # 評価の俯瞰
+  persona version                                     # show VERSION
+  persona timeline [--limit N]                        # ASCII version timeline
+  persona changelog [--limit N]                       # CHANGELOG viewer
+  persona corpus   add | import-file | list | sample | stats | seed-dir | score | dedupe | obsidian-curate
+  persona pending-tui                                # interactive draft review
+  persona doctor                                     # health-check
+  persona test                                       # smoke-test prompts
+  persona smoke                                      # full E2E smoke (≤30s)
+  persona watch [--interval N] [--once] [--dry-run]  # file-based draft loop
+  persona pending                                    # list pending drafts
+
+All draft modes are SEND-FREE. Approve and send manually.
+EOF
+    exit 0
+    ;;
+  *)
+    echo "persona: unknown subcommand: $1" >&2
+    exit 2
+    ;;
+esac

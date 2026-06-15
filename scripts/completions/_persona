@@ -1,0 +1,148 @@
+#compdef persona
+# zsh completion for `persona`
+# Install: source this file from ~/.zshrc, or symlink into a $fpath dir, e.g.
+#   ln -s ~/JARVIS_WORKSPACE/scripts/completions/_persona /opt/homebrew/share/zsh/site-functions/_persona
+
+local -a _subcommands _channels _corpus_cmds _x_subs _tones _voices
+_subcommands=(
+  'discord:Discord reply draft'
+  'x:X (Twitter) — reply / post / read / thread'
+  'gmail:Gmail summarize + draft'
+  'compose:Long-form composers (email)'
+  'flashmoe:FlashMoE model + calibration inventory'
+  'smoke:End-to-end smoke test'
+  'line:LINE reply draft'
+  'slack:Slack reply draft'
+  'imessage:iMessage reply draft'
+  'instagram_dm:Instagram DM draft'
+  'facebook_dm:Facebook Messenger draft'
+  'corpus:Style corpus management'
+  'pending-tui:Terminal review (approve/edit/reject)'
+  'review:Alias for pending-tui'
+  'watch:File-based autonomous loop'
+  'inbox-http:Webhook receiver → watch_inbox'
+  'pending:List pending drafts'
+  'training-capture:LoRA training data pipeline'
+  'doctor:Health check'
+  'test:Smoke-test prompt builders'
+  'status:Live dashboard'
+  'init:First-run bootstrap'
+  'harvest:Harvest master quotes from claude-mem'
+  'session-harvest:Harvest from Claude Code sessions'
+  'daily:Daily activity report'
+  'report:Alias for daily'
+  'demo:60-second tour'
+  'tour:Alias for demo'
+  'backup:rsync to /Volumes/2'
+  'privacy:Secret/PII scanner'
+  'version:Show VERSION'
+)
+_channels=(line slack imessage instagram_dm facebook_dm)
+_corpus_cmds=('add:add one entry' 'import-file:bulk import line-per-line' 'list:list entries' 'sample:random sample' 'stats:show stats' 'seed-dir:scan dir for .md/.txt')
+_x_subs=('reply:Draft a reply' 'post:Draft a fresh post' 'read:Summarize a tweet by URL' 'thread:Draft a multi-tweet thread')
+_tones=(auto casual formal business tech)
+_voices=(master raphael jarvis)
+
+local state line
+_arguments -C \
+  '1: :->cmd' \
+  '*:: :->args' && return
+
+case $state in
+  cmd)
+    _describe -t subcommands 'persona subcommand' _subcommands
+    ;;
+  args)
+    case $words[1] in
+      x)
+        if (( CURRENT == 2 )); then
+          _describe -t x 'x subcommand' _x_subs
+        else
+          _arguments \
+            '--context[Relationship hint]:text' \
+            '--tweets[Number of tweets in thread]:N:(3 5 7 10)' \
+            '--lang[Language]:lang:(ja en mixed)' \
+            '--numbering[Numbering style]:style:(1/N 1. none)' \
+            '--include-cta[Call-to-action]:text' \
+            '--ultimate[Use Opus 4.7]' \
+            '--fast[Use Haiku 4.5]'
+        fi
+        ;;
+      corpus)
+        if (( CURRENT == 2 )); then
+          _describe -t corpus 'corpus subcommand' _corpus_cmds
+        fi
+        ;;
+      discord|line|slack|imessage|instagram_dm|facebook_dm)
+        _arguments \
+          '--from[Sender name]:name' \
+          '--channel[Channel hint]:name' \
+          '--context[Context hint]:text' \
+          '--text[Message body]:text' \
+          '--tone[Tone]:tone:(${_tones[*]})' \
+          '--voice[Voice]:voice:(${_voices[*]})' \
+          '--ultimate[Use Opus 4.7]' \
+          '--fast[Use Haiku 4.5]' \
+          '--speak[Read draft aloud]' \
+          '--critic[Self-review pass]' \
+          '--corpus-n[Inject N samples]:N'
+        ;;
+      gmail)
+        _arguments \
+          '--n[Number of unread]:N' \
+          '--search[Gmail search query]:query' \
+          '--no-drafts[Summary only]' \
+          '--tone[Tone]:tone:(${_tones[*]})' \
+          '--ultimate[Use Opus 4.7]' \
+          '--fast[Use Haiku 4.5]'
+        ;;
+      watch)
+        _arguments \
+          '--interval[Poll interval seconds]:N' \
+          '--once[Single sweep]' \
+          '--dry-run[Detect only, no drafts]'
+        ;;
+      inbox-http)
+        _arguments \
+          '--bind[Bind address]:address' \
+          '--port[Port number]:port' \
+          '--token-env[Bearer token env var]:name'
+        ;;
+      backup)
+        _arguments \
+          '--dst[Destination root]:path:_files -/' \
+          '--include-git[Keep .git too]' \
+          '--list[List backups]' \
+          '--prune-older-than[Delete older than]:duration' \
+          '--dry-run[Show what would happen]'
+        ;;
+      privacy)
+        _arguments '1:subcommand:(scan scan-corpus scan-pending)'
+        ;;
+      pending-tui|review)
+        _arguments \
+          '--oldest-first[Walk oldest to newest]' \
+          '--voice[Voice approval mode]'
+        ;;
+      daily|report)
+        _arguments \
+          '--date[YYYY-MM-DD]:date' \
+          '--days[Days back]:N' \
+          '--narrate[Add Raphael commentary]'
+        ;;
+      demo|tour)
+        _arguments '--quick[One-screen summary]' '--no-pause[Skip pauses]'
+        ;;
+      training-capture)
+        _arguments '1:subcommand:(append review approve reject stats)'
+        ;;
+      harvest|session-harvest)
+        _arguments \
+          '--limit[Max entries]:N' \
+          '--since[e.g. 7d]:duration' \
+          '--commit[Actually write]' \
+          '--dry-run[Show what would happen]'
+        ;;
+    esac
+    ;;
+esac
